@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --muted: #5f5f5f;
+  --border: rgba(10, 10, 10, 0.12);
+  --gold: #c89b3c;
+  --gold-dark: #a67c1a;
+  --card: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top right, rgba(200, 155, 60, 0.12), transparent 30%),
+    linear-gradient(180deg, #ffffff 0%, #fbfaf7 100%);
+  color: var(--foreground);
+  text-rendering: optimizeLegibility;
+}
+
+.container-shell {
+  @apply mx-auto w-full max-w-7xl px-6 md:px-10;
+}
+
+.section-title {
+  @apply text-3xl font-semibold tracking-tight text-black md:text-5xl;
+}
+
+.section-copy {
+  @apply text-base leading-8 text-neutral-700 md:text-lg;
+}
+
+.gold-chip {
+  @apply inline-flex items-center rounded-full border px-3 py-1 text-xs uppercase tracking-[0.22em];
+  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+  color: var(--gold-dark);
+  background: color-mix(in srgb, var(--gold) 10%, white);
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition;
+  background: var(--foreground);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1b1b1b;
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition;
+  background: var(--gold);
+  color: #111111;
+}
+
+.btn-gold:hover {
+  background: var(--gold-dark);
+  color: white;
+}
+
+.card-surface {
+  @apply rounded-[2rem] border bg-white shadow-sm;
+  border-color: var(--border);
+}
