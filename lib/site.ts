@@ -1,13 +1,22 @@
 export const siteConfig = {
-  name: "PortSecNgoumou.cm",
+  name: "portsecngoumoucm",
   headline: "Port Sec de Ngoumou",
   description:
-    "Plateforme multimodale et zone economique mixte de Ngoumou. Hub logistique strategique pour le Cameroun et l'Afrique centrale.",
-  url: "https://www.portsecngoumou.cm",
+    "Portail officiel du Port Sec de Ngoumou. Plateforme multimodale, simulation intelligente et trafic corridor en temps reel.",
+  url: "https://portsecngoumoucm.vercel.app",
+  year: new Date().getFullYear(),
   links: {
     contact: "mailto:contact@portsecngoumou.cm",
     investor: "mailto:invest@portsecngoumou.cm"
   },
+  nav: [
+    { href: "/", label: "Accueil" },
+    { href: "/projet", label: "Projet" },
+    { href: "/plateforme", label: "Plateforme" },
+    { href: "/viize-trafic", label: "Viize Trafic" },
+    { href: "/investisseurs", label: "Investisseurs" },
+    { href: "/impacts", label: "Impacts" }
+  ],
   metrics: [
     { label: "Emprise operationnelle", value: "236 ha" },
     { label: "Emprise totale", value: "300 ha" },
@@ -32,6 +41,76 @@ export const siteConfig = {
     {
       title: "Attractivite industrielle",
       copy: "Zone economique mixte orientee stockage, transformation, distribution et services a valeur ajoutee."
+    }
+  ],
+  trafficMetrics: [
+    { label: "Flux aujourd'hui", value: "1 248", detail: "camions, bus et convois detectes" },
+    { label: "Conteneurs classes", value: "684", detail: "20 ft, 40 ft et chassis identifies" },
+    { label: "Temps moyen corridor", value: "18 min", detail: "sur la sequence pilote Edea - axe portuaire" },
+    { label: "Precision modele", value: "98,2%", detail: "classification vehicules et conteneurs" }
+  ],
+  trafficStreams: [
+    {
+      id: "edea-01",
+      title: "Edea pilote station 01",
+      zone: "Entree corridor",
+      image: "/traffic/edea-road-1.jpg",
+      status: "Live",
+      counts: [
+        { label: "Camions", value: "182" },
+        { label: "Conteneurs", value: "96" },
+        { label: "Bus", value: "14" }
+      ]
+    },
+    {
+      id: "edea-02",
+      title: "Edea pilote station 02",
+      zone: "Comptage et classification",
+      image: "/traffic/edea-road-2.jpg",
+      status: "Analyse active",
+      counts: [
+        { label: "Camions", value: "164" },
+        { label: "Conteneurs", value: "88" },
+        { label: "Legers", value: "43" }
+      ]
+    },
+    {
+      id: "edea-03",
+      title: "Edea pilote station 03",
+      zone: "Voie lourde",
+      image: "/traffic/edea-road-3.jpg",
+      status: "Inference edge",
+      counts: [
+        { label: "Camions", value: "203" },
+        { label: "Conteneurs", value: "121" },
+        { label: "Personnes", value: "19" }
+      ]
+    }
+  ],
+  footerLinks: [
+    {
+      title: "Portail",
+      links: [
+        { href: "/projet", label: "Le projet" },
+        { href: "/plateforme", label: "Plateforme" },
+        { href: "/viize-trafic", label: "Viize Trafic" }
+      ]
+    },
+    {
+      title: "Acces",
+      links: [
+        { href: "/auth/login", label: "Connexion" },
+        { href: "/auth/register", label: "Creer un compte" },
+        { href: "/dashboard", label: "Dashboard" }
+      ]
+    },
+    {
+      title: "Relations",
+      links: [
+        { href: "/investisseurs", label: "Investisseurs" },
+        { href: "/impacts", label: "Impacts" },
+        { href: "mailto:contact@portsecngoumou.cm", label: "Contact" }
+      ]
     }
   ]
 }

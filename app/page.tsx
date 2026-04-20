@@ -1,8 +1,10 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Section } from "@/components/section"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { SimulatorPanel } from "@/components/simulator-panel"
+import { TrafficPreview } from "@/components/traffic-preview"
 import { siteConfig } from "@/lib/site"
 
 export default async function HomePage() {
@@ -12,27 +14,27 @@ export default async function HomePage() {
 
       <main>
         <section className="relative overflow-hidden border-b">
-          <div className="container-shell grid min-h-[88vh] items-center gap-14 py-20 md:grid-cols-[1.15fr_0.85fr]">
+          <div className="container-shell grid min-h-[84vh] items-center gap-14 py-16 md:py-20 xl:grid-cols-[1.02fr_0.98fr]">
             <div>
               <div className="gold-chip">Hub logistique • Cameroun • CEMAC</div>
 
-              <h1 className="mt-6 max-w-5xl text-5xl font-semibold leading-tight tracking-tight text-black md:text-7xl">
+              <h1 className="mt-6 max-w-5xl text-5xl font-semibold leading-[0.95] tracking-tight text-black md:text-7xl">
                 Le portail officiel du{" "}
                 <span className="text-[#A67C1A]">Port Sec de Ngoumou</span>
               </h1>
 
               <p className="mt-8 max-w-3xl text-lg leading-8 text-neutral-700 md:text-xl">
-                Une plateforme multimodale de nouvelle generation concue pour accelerer les echanges,
-                renforcer la competitivite du Cameroun et connecter durablement les corridors regionaux.
+                Une plateforme multimodale de nouvelle generation pour accelerer les echanges,
+                piloter le corridor et ouvrir le projet aux investisseurs, autorites et operateurs.
               </p>
 
               <div className="mt-10 flex flex-wrap gap-4">
-                <a href="#investisseurs" className="btn-gold">
+                <Link href="/investisseurs" className="btn-gold">
                   Dossier investisseurs
-                </a>
-                <a href="#vision" className="btn-primary">
+                </Link>
+                <Link href="/projet" className="btn-primary">
                   Decouvrir le projet
-                </a>
+                </Link>
               </div>
 
               <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -50,8 +52,8 @@ export default async function HomePage() {
                 <div className="gold-chip border-white/10 bg-white/5 text-[#C89B3C]">
                   Positionnement enterprise
                 </div>
-                <h2 className="mt-5 text-3xl font-semibold leading-tight">
-                  Une narration institutionnelle tres haut niveau pour investisseurs et autorites.
+                <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-4xl">
+                  Un portail institutionnel sobre, intelligent et pret pour la phase operationnelle.
                 </h2>
               </div>
 
@@ -68,7 +70,7 @@ export default async function HomePage() {
                     <Image src="/partners/google-maps.svg" alt="Google Maps Platform" width={420} height={84} className="h-auto w-full" />
                   </div>
                   <div className="rounded-2xl bg-white p-4">
-                    <Image src="/partners/google-security-operations.svg" alt="Google Security Operations" width={420} height={200} className="h-auto w-full" />
+                    <Image src="/partners/google-security-operations.svg" alt="Google Security Operations" width={420} height={160} className="h-auto w-full" />
                   </div>
                 </div>
               </div>
@@ -77,7 +79,6 @@ export default async function HomePage() {
         </section>
 
         <Section
-          id="vision"
           eyebrow="Vision"
           title="Une infrastructure structurante pour la competitivite du Cameroun"
         >
@@ -88,14 +89,13 @@ export default async function HomePage() {
               les corridors regionaux.
             </p>
             <p className="section-copy">
-              Le site doit parler a la fois aux autorites, investisseurs, operateurs logistiques,
-              partenaires industriels et communautes territoriales avec une esthetique sobre, aerienne et credible.
+              Le portail parle a la fois aux autorites, investisseurs, operateurs logistiques,
+              partenaires industriels et equipes de pilotage terrain.
             </p>
           </div>
         </Section>
 
         <Section
-          id="plateforme"
           eyebrow="Plateforme"
           title="Une architecture operationnelle concue pour les flux, les donnees et la croissance"
         >
@@ -110,68 +110,17 @@ export default async function HomePage() {
         </Section>
 
         <Section
-          id="simulateur"
+          eyebrow="Viize Trafic"
+          title="Une lecture live du corridor pour le futur pilotage du trafic, des conteneurs et des flux lourds"
+        >
+          <TrafficPreview />
+        </Section>
+
+        <Section
           eyebrow="Simulation & IA"
           title="Un simulateur portuaire intelligent pour tester les scenarios avant construction"
         >
           <SimulatorPanel />
-        </Section>
-
-        <Section
-          id="impacts"
-          eyebrow="Impacts"
-          title="Un projet a fort impact territorial, industriel et social"
-        >
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="card-surface p-6">
-              <div className="text-3xl font-semibold text-[#A67C1A]">5 000+</div>
-              <p className="mt-2 text-sm leading-7 text-neutral-600">
-                emplois directs vises sur les premieres annees d'exploitation.
-              </p>
-            </div>
-            <div className="card-surface p-6">
-              <div className="text-3xl font-semibold text-[#A67C1A]">15 000+</div>
-              <p className="mt-2 text-sm leading-7 text-neutral-600">
-                emplois indirects attendus via la logistique, les services et la transformation.
-              </p>
-            </div>
-            <div className="card-surface p-6">
-              <div className="text-3xl font-semibold text-[#A67C1A]">CEMAC</div>
-              <p className="mt-2 text-sm leading-7 text-neutral-600">
-                un positionnement regional pour servir les flux du Cameroun et des pays de l'hinterland.
-              </p>
-            </div>
-          </div>
-        </Section>
-
-        <Section
-          id="investisseurs"
-          eyebrow="Investisseurs"
-          title="Une narration claire pour partenaires, bailleurs et operateurs"
-        >
-          <div className="card-surface p-8 md:p-10">
-            <div className="grid gap-10 md:grid-cols-2">
-              <div>
-                <h3 className="text-2xl font-semibold">Ce que doit prouver le site</h3>
-                <ul className="mt-5 space-y-3 text-sm leading-7 text-neutral-700">
-                  <li>Position geostrategique et desserte corridor</li>
-                  <li>Lisibilite du modele PPP et PPPS</li>
-                  <li>Credibilite technologique et operationnelle</li>
-                  <li>Maitrise ESG, gouvernance et phasage</li>
-                  <li>Capacite a accueillir partenaires publics et prives</li>
-                </ul>
-              </div>
-
-              <div className="flex flex-col justify-center gap-4">
-                <a href="mailto:invest@portsecngoumou.cm" className="btn-gold">
-                  Recevoir le teaser investisseur
-                </a>
-                <a href="/auth/register" className="btn-primary">
-                  Ouvrir un espace partenaire securise
-                </a>
-              </div>
-            </div>
-          </div>
         </Section>
       </main>
 
