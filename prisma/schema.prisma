@@ -17,6 +17,7 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   sessions     Session[]
+  investorLeads InvestorLead[] @relation("InvestorLeadOwner")
 
   @@map("portsec_users")
 }
@@ -40,7 +41,59 @@ model InvestorLead {
   organization  String
   interestArea  String
   message       String
+  ownerUserId   String?
+  ownerUser     User?    @relation("InvestorLeadOwner", fields: [ownerUserId], references: [id], onDelete: SetNull)
   createdAt     DateTime @default(now())
 
   @@map("portsec_investor_leads")
+}
+
+model TrafficStream {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  name        String
+  zone        String
+  site        String
+  status      String
+  image       String
+  direction   String
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  snapshots   TrafficSnapshot[]
+  activities  TrafficActivity[]
+
+  @@map("portsec_traffic_streams")
+}
+
+model TrafficSnapshot {
+  id               String        @id @default(cuid())
+  streamId         String
+  stream           TrafficStream @relation(fields: [streamId], references: [id], onDelete: Cascade)
+  bucketLabel      String
+  capturedAt       DateTime      @default(now())
+  truckCount       Int           @default(0)
+  containerCount   Int           @default(0)
+  busCount         Int           @default(0)
+  lightVehicleCount Int          @default(0)
+  personCount      Int           @default(0)
+  avgTransitMinutes Float        @default(0)
+
+  @@index([streamId, capturedAt])
+  @@map("portsec_traffic_snapshots")
+}
+
+model TrafficActivity {
+  id               String        @id @default(cuid())
+  streamId         String
+  stream           TrafficStream @relation(fields: [streamId], references: [id], onDelete: Cascade)
+  happenedAt       DateTime      @default(now())
+  objectClass      String
+  confidence       Float
+  lane             String
+  direction        String
+  containerFormat  String?
+  thumbnail        String
+
+  @@index([streamId, happenedAt])
+  @@map("portsec_traffic_activities")
 }

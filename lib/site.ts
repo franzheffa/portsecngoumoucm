@@ -10,12 +10,12 @@ export const siteConfig = {
     investor: "mailto:invest@portsecngoumou.cm"
   },
   nav: [
-    { href: "/", label: "Accueil" },
     { href: "/projet", label: "Projet" },
-    { href: "/plateforme", label: "Plateforme" },
     { href: "/viize-trafic", label: "Viize Trafic" },
+    { href: "/operations", label: "Operations" },
     { href: "/investisseurs", label: "Investisseurs" },
-    { href: "/impacts", label: "Impacts" }
+    { href: "/gouvernance", label: "Gouvernance" },
+    { href: "/actualites", label: "Actualites" }
   ],
   metrics: [
     { label: "Emprise operationnelle", value: "236 ha" },
@@ -92,8 +92,8 @@ export const siteConfig = {
       title: "Portail",
       links: [
         { href: "/projet", label: "Le projet" },
-        { href: "/plateforme", label: "Plateforme" },
-        { href: "/viize-trafic", label: "Viize Trafic" }
+        { href: "/viize-trafic", label: "Viize Trafic" },
+        { href: "/operations", label: "Operations" }
       ]
     },
     {
@@ -108,7 +108,8 @@ export const siteConfig = {
       title: "Relations",
       links: [
         { href: "/investisseurs", label: "Investisseurs" },
-        { href: "/impacts", label: "Impacts" },
+        { href: "/gouvernance", label: "Gouvernance" },
+        { href: "/actualites", label: "Actualites" },
         { href: "mailto:contact@portsecngoumou.cm", label: "Contact" }
       ]
     }

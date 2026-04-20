@@ -44,7 +44,7 @@ export function TrafficPreview() {
               <div className="grid grid-cols-3 gap-3">
                 {stream.counts.map((count) => (
                   <div key={count.label} className="rounded-2xl border border-black/10 p-3 text-center">
-                    <div className="text-lg font-semibold">{count.value}</div>
+                      <div className="text-lg font-semibold">{count.value}</div>
                     <div className="text-xs uppercase tracking-[0.16em] text-neutral-500">{count.label}</div>
                   </div>
                 ))}
