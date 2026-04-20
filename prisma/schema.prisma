@@ -12,11 +12,13 @@ model User {
   email        String   @unique
   name         String
   passwordHash String
-  role         Role     @default(VISITOR)
+  role         String   @default("VISITOR")
   organization String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   sessions     Session[]
+
+  @@map("portsec_users")
 }
 
 model Session {
@@ -28,6 +30,7 @@ model Session {
   createdAt DateTime @default(now())
 
   @@index([userId])
+  @@map("portsec_sessions")
 }
 
 model InvestorLead {
@@ -38,12 +41,6 @@ model InvestorLead {
   interestArea  String
   message       String
   createdAt     DateTime @default(now())
-}
 
-enum Role {
-  VISITOR
-  PARTNER
-  INVESTOR
-  OPERATOR
-  ADMIN
+  @@map("portsec_investor_leads")
 }
