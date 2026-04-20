@@ -1,6 +1,6 @@
 # PortSecNgoumou.cm
 
-Site institutionnel et go-to-market du Port Sec de Ngoumou.
+Le portail officiel du Port Sec de Ngoumou. Une plateforme multimodale de nouvelle generation concue pour accelerer les echanges, renforcer la competitivite du Cameroun et connecter durablement les corridors regionaux.
 
 ## Stack
 
@@ -8,6 +8,7 @@ Site institutionnel et go-to-market du Port Sec de Ngoumou.
 - Prisma
 - Auth custom secure sessions
 - Simulateur portuaire IA avec fallback local et option Gemini via `GEMINI_API_KEY`
+- Module `Viize Trafic` pour la lecture live corridor, le comptage et la classification
 
 ## Run
 
